@@ -54,18 +54,6 @@ export default function Layout({
     <div className="app-shell">
       <aside className="sidebar">
         <div className="sidebar-brand">
-          <img
-            src="/logo.png"
-            alt="Platform Logo"
-            style={{
-              width: 52,
-              height: 52,
-              borderRadius: '50%',
-              objectFit: 'cover',
-              marginBottom: 8,
-              border: '2px solid rgba(243, 114, 36, 0.75)',
-            }}
-          />
           <div className="sidebar-brand-title">ICICI Bank</div>
           <div className="sidebar-brand-sub">Information Security Group</div>
         </div>
