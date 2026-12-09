@@ -5,12 +5,14 @@ import {
   Scale,
   MailCheck,
   Database,
+  Info,
   CheckCircle2,
   XCircle,
   Loader2,
   Lock,
 } from 'lucide-react';
 import { checkBackendHealth } from '../utils/api';
+import { APP_VERSION } from '../pages/AboutPage';
 
 const NAV_ITEMS = [
   { id: 'scanner', label: 'Threat Scanner', icon: ShieldAlert },
@@ -52,6 +54,18 @@ export default function Layout({
     <div className="app-shell">
       <aside className="sidebar">
         <div className="sidebar-brand">
+          <img
+            src="/logo.png"
+            alt="Platform Logo"
+            style={{
+              width: 52,
+              height: 52,
+              borderRadius: '50%',
+              objectFit: 'cover',
+              marginBottom: 8,
+              border: '2px solid rgba(243, 114, 36, 0.75)',
+            }}
+          />
           <div className="sidebar-brand-title">ICICI Bank</div>
           <div className="sidebar-brand-sub">Information Security Group</div>
         </div>
@@ -111,6 +125,34 @@ export default function Layout({
 
         <hr className="sidebar-divider" />
 
+        <div className="sidebar-section-title">ℹ️ About</div>
+        <button
+          type="button"
+          className={`nav-item ${activeTab === 'about' ? 'active' : ''}`}
+          onClick={() => onSelectTab('about')}
+        >
+          <Info size={17} />
+          <span>About Platform</span>
+        </button>
+        <div
+          style={{
+            marginTop: 8,
+            padding: '10px 12px',
+            borderRadius: 10,
+            background: 'rgba(255, 255, 255, 0.07)',
+            border: '1px solid rgba(255, 255, 255, 0.12)',
+            fontSize: '0.78rem',
+            lineHeight: 1.5,
+          }}
+        >
+          <div style={{ color: '#FFFFFF', fontWeight: 700 }}>Developed by Kunal Kumar</div>
+          <div style={{ color: 'var(--icici-orange)', fontWeight: 700, marginTop: 2 }}>
+            Version {APP_VERSION}
+          </div>
+        </div>
+
+        <hr className="sidebar-divider" />
+
         <div className="sidebar-section-title">Intelligence Sources</div>
         <ul className="intel-list">
           <li>VirusTotal (90+ engines)</li>
@@ -126,7 +168,7 @@ export default function Layout({
         <div className="sidebar-footer">
           ICICI Bank Ltd. &copy; {new Date().getFullYear()}
           <br />
-          For Authorised Personnel Only
+          For Authorised Personnel Only &bull; {APP_VERSION}
         </div>
       </aside>
 
@@ -153,7 +195,8 @@ export default function Layout({
           Cyber Risk &amp; Intelligence Unit &nbsp;|&nbsp; Confidential &mdash; For Internal Use Only
           <br />
           <span style={{ color: 'rgba(255,255,255,0.48)', fontSize: '0.68rem' }}>
-            Powered by VirusTotal &bull; SSL Labs &bull; SSLyze &bull; URLScan &bull; AbuseIPDB
+            Developed by Kunal Kumar &bull; Version {APP_VERSION} &bull; Powered by VirusTotal &bull; SSL Labs &bull;
+            SSLyze &bull; URLScan &bull; AbuseIPDB
           </span>
         </footer>
       </main>

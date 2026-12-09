@@ -5,6 +5,7 @@ import UrlClassifierPage from './pages/UrlClassifierPage';
 import RiskAssessmentPage from './pages/RiskAssessmentPage';
 import EmailAssessmentPage from './pages/EmailAssessmentPage';
 import IpatExceptionPage from './pages/IpatExceptionPage';
+import AboutPage from './pages/AboutPage';
 import { getDefaultApiUrl, saveApiUrl } from './utils/api';
 
 const PAGE_TITLES = {
@@ -13,6 +14,7 @@ const PAGE_TITLES = {
   risk: 'Enterprise Risk Exception Assessment',
   email: 'Email Security Posture Validator',
   ipat: 'IPAT Exception & Security Control Management',
+  about: 'About Platform',
 };
 
 export default function App() {
@@ -37,6 +39,7 @@ export default function App() {
       {activeTab === 'risk' && <RiskAssessmentPage apiUrl={apiUrl} />}
       {activeTab === 'email' && <EmailAssessmentPage apiUrl={apiUrl} />}
       {activeTab === 'ipat' && <IpatExceptionPage />}
+      {activeTab === 'about' && <AboutPage />}
     </Layout>
   );
 }
